@@ -1,12 +1,23 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="claro">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfólio de desenvolvedor web full stack especializado em tecnologias modernas">
   <title>Dev Portfolio | Desenvolvedor Full Stack</title>
+  <script>
+    // Aplica o tema salvo antes da renderização para evitar o flash de tema claro.
+    try {
+      if (localStorage.getItem("tema-portfolio") === "escuro") {
+        document.documentElement.dataset.tema = "escuro";
+      }
+    } catch (erro) {
+      // localStorage indisponível: mantém o tema claro.
+    }
+  </script>
   <link rel="stylesheet" href="./style/styles.css">
+  <link rel="stylesheet" href="./style/tema-escuro.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -63,6 +74,18 @@
           <img src="https://img.icons8.com/?size=100&id=8808&format=png&color=000000" alt="Ícone do linkedin" width="24"
             height="24">
         </a>
+        <button type="button" class="perfil__rede-link perfil__botao-tema" id="botao-tema"
+          aria-label="Ativar tema escuro" aria-pressed="false" title="Ativar tema escuro">
+          <svg class="perfil__botao-tema-icone perfil__botao-tema-icone--lua" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="perfil__botao-tema-icone perfil__botao-tema-icone--sol" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
       </div>
     </div>
   </section>

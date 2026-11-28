@@ -278,6 +278,26 @@ button {
   transform: translateY(-2px);
 }
 
+/* BOTÃO DE TEMA */
+.perfil__botao-tema .perfil__botao-tema-icone {
+  width: 20px;
+  height: 20px;
+  transition: transform var(--transicao-media);
+}
+
+.perfil__botao-tema .perfil__botao-tema-icone--sol {
+  display: none;
+}
+
+.perfil__botao-tema:hover .perfil__botao-tema-icone {
+  transform: rotate(20deg);
+}
+
+.perfil__botao-tema:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
 /* SEÇÃO TECNOLOGIAS
     */
 .secao-tecnologias {

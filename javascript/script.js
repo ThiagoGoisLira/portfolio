@@ -70,6 +70,7 @@ const elementosDOM = {
   modalLinkDemo: document.getElementById("modal-link-demo"),
   modalLinkGithub: document.getElementById("modal-link-github"),
   formularioContato: document.getElementById("formulario-contato"),
+  botaoTema: document.getElementById("botao-tema"),
   cartoesProjeto: document.querySelectorAll(".cartao-projeto"),
   botaoFecharModal: document.querySelector(".modal-projeto__fechar"),
   overlayModal: document.querySelector(".modal-projeto__overlay")
@@ -109,6 +110,52 @@ function fecharModal() {
   elementosDOM.modal.classList.remove("modal-projeto--aberto");
   elementosDOM.modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+}
+
+/*   TEMA CLARO / ESCURO
+  */
+const CHAVE_TEMA = "tema-portfolio";
+
+function aplicarTema(tema) {
+  const temaEscuro = tema === "escuro";
+
+  document.documentElement.dataset.tema = temaEscuro ? "escuro" : "claro";
+  elementosDOM.botaoTema.setAttribute("aria-pressed", String(temaEscuro));
+  elementosDOM.botaoTema.setAttribute(
+    "aria-label",
+    temaEscuro ? "Ativar tema claro" : "Ativar tema escuro"
+  );
+  elementosDOM.botaoTema.title = temaEscuro ? "Ativar tema claro" : "Ativar tema escuro";
+}
+
+function alternarTema() {
+  const temaAtual = document.documentElement.dataset.tema === "escuro" ? "escuro" : "claro";
+  const novoTema = temaAtual === "escuro" ? "claro" : "escuro";
+
+  aplicarTema(novoTema);
+
+  try {
+    localStorage.setItem(CHAVE_TEMA, novoTema);
+  } catch (erro) {
+    // localStorage indisponível: o tema funciona apenas na sessão atual.
+  }
+}
+
+function inicializarTema() {
+  let temaSalvo = null;
+
+  try {
+    temaSalvo = localStorage.getItem(CHAVE_TEMA);
+  } catch (erro) {
+    // localStorage indisponível: usa o tema já aplicado no documento.
+  }
+
+  const temaInicial = temaSalvo === "escuro" || temaSalvo === "claro"
+    ? temaSalvo
+    : document.documentElement.dataset.tema;
+
+  aplicarTema(temaInicial === "escuro" ? "escuro" : "claro");
+  elementosDOM.botaoTema.addEventListener("click", alternarTema);
 }
 
 /*   FUNÇÕES DO FORMULÁRIO
@@ -226,6 +273,9 @@ function inicializar() {
   // Evento do formulário
   elementosDOM.formularioContato.addEventListener("submit", tratarEnvioFormulario);
   
+  // Alternância entre tema claro e escuro
+  inicializarTema();
+
   // Scroll suave
   configurarScrollSuave();
   

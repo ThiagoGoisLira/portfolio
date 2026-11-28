@@ -1,0 +1,204 @@
+/* ============================================================
+   TEMA ESCURO
+   Ativado pelo botão de tema, que altera o atributo
+   data-tema="escuro" no elemento <html>.
+   ============================================================ */
+
+html[data-tema="escuro"] {
+  color-scheme: dark;
+  scrollbar-color: var(--cor-borda) var(--cor-fundo);
+
+  /* Cores */
+  --cor-fundo: #0b1120;
+  --cor-fundo-secundario: #0f172a;
+  --cor-texto: #e2e8f0;
+  --cor-texto-secundario: #94a3b8;
+  --cor-texto-terciario: #64748b;
+  --cor-primaria: #60a5fa;
+  --cor-primaria-hover: #3b82f6;
+  --cor-accent: #34d399;
+  --cor-accent-hover: #10b981;
+  --cor-borda: #1e293b;
+  --cor-cartao: #111827;
+  --cor-frontend: #93c5fd;
+  --cor-backend: #2dd4bf;
+  --cor-hobby: #f87171;
+
+  /* Sombras */
+  --sombra-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --sombra-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --sombra-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --sombra-xl: 0 20px 25px -5px rgb(0 0 0 / 0.6), 0 8px 10px -6px rgb(0 0 0 / 0.5);
+}
+
+/* Transição suave ao alternar entre os temas */
+body,
+.secao-tecnologias,
+.secao-projetos,
+.secao-contato,
+.rodape {
+  transition: background-color var(--transicao-media), color var(--transicao-media),
+    border-color var(--transicao-media);
+}
+
+/* Ícone do botão: mostra o sol quando o tema escuro está ativo */
+html[data-tema="escuro"] .perfil__botao-tema .perfil__botao-tema-icone--lua {
+  display: none;
+}
+
+html[data-tema="escuro"] .perfil__botao-tema .perfil__botao-tema-icone--sol {
+  display: block;
+}
+
+/* Fundo da seção de perfil */
+html[data-tema="escuro"] .perfil__fundo-gradiente {
+  opacity: 0.22;
+}
+
+html[data-tema="escuro"] .perfil__fundo-grid {
+  opacity: 0.35;
+}
+
+/* Botões com fundo azul usam texto escuro no tema escuro */
+html[data-tema="escuro"] .perfil__botao--primario,
+html[data-tema="escuro"] .modal-projeto__botao--primario,
+html[data-tema="escuro"] .formulario-contato__botao {
+  color: #0b1120;
+}
+
+html[data-tema="escuro"] .perfil__botao--primario:hover,
+html[data-tema="escuro"] .modal-projeto__botao--primario:hover,
+html[data-tema="escuro"] .formulario-contato__botao:hover {
+  color: #0b1120;
+}
+
+/* Ícones pretos dos botões secundários */
+html[data-tema="escuro"] .perfil__botao--secundario img,
+html[data-tema="escuro"] .modal-projeto__botao--secundario img {
+  filter: invert(1);
+}
+
+/* Redes sociais */
+html[data-tema="escuro"] .perfil__rede-link img {
+  filter: invert(1);
+}
+
+html[data-tema="escuro"] .perfil__rede-link:hover {
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: #0b1120;
+}
+
+html[data-tema="escuro"] .perfil__rede-link:hover img {
+  filter: none;
+}
+
+/* Tecnologias */
+html[data-tema="escuro"] .secao-tecnologias__grupo-icone img,
+html[data-tema="escuro"] .cartao-tecnologia__icone {
+  filter: invert(1);
+}
+
+html[data-tema="escuro"] .cartao-tecnologia[data-categoria="frontend"]:hover {
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.08), rgba(96, 165, 250, 0.16));
+}
+
+html[data-tema="escuro"] .cartao-tecnologia[data-categoria="backend"]:hover {
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.08), rgba(45, 212, 191, 0.16));
+}
+
+html[data-tema="escuro"] .cartao-tecnologia[data-categoria="hobby"]:hover {
+  background: linear-gradient(135deg, rgba(248, 113, 113, 0.08), rgba(96, 165, 250, 0.16));
+}
+
+html[data-tema="escuro"] .cartao-tecnologia[data-categoria="frontend"]:hover .cartao-tecnologia__icone-container {
+  background-color: rgba(96, 165, 250, 0.18);
+}
+
+html[data-tema="escuro"] .cartao-tecnologia[data-categoria="backend"]:hover .cartao-tecnologia__icone-container {
+  background-color: rgba(45, 212, 191, 0.18);
+}
+
+html[data-tema="escuro"] .cartao-tecnologia[data-categoria="hobby"]:hover .cartao-tecnologia__icone-container {
+  background-color: rgba(248, 113, 113, 0.18);
+}
+
+html[data-tema="escuro"] .cartao-tecnologia__categoria-badge--frontend {
+  background-color: rgba(96, 165, 250, 0.15);
+  color: var(--cor-frontend);
+}
+
+html[data-tema="escuro"] .cartao-tecnologia__categoria-badge--backend {
+  background-color: rgba(45, 212, 191, 0.15);
+  color: var(--cor-backend);
+}
+
+html[data-tema="escuro"] .cartao-tecnologia__categoria-badge--hobby {
+  background-color: rgba(248, 113, 113, 0.15);
+  color: var(--cor-hobby);
+}
+
+/* Projetos */
+html[data-tema="escuro"] .cartao-projeto {
+  border: 1px solid var(--cor-borda);
+}
+
+/* Modal */
+html[data-tema="escuro"] .modal-projeto__overlay {
+  background-color: rgba(2, 6, 23, 0.8);
+}
+
+html[data-tema="escuro"] .modal-projeto__conteudo {
+  border: 1px solid var(--cor-borda);
+}
+
+html[data-tema="escuro"] .modal-projeto__fechar {
+  background-color: rgba(15, 23, 42, 0.92);
+  color: var(--cor-texto);
+}
+
+html[data-tema="escuro"] .modal-projeto__fechar img {
+  filter: invert(1);
+}
+
+html[data-tema="escuro"] .modal-projeto__fechar:hover {
+  background-color: var(--cor-texto);
+  color: #0b1120;
+}
+
+html[data-tema="escuro"] .modal-projeto__fechar:hover img {
+  filter: none;
+}
+
+/* Contato */
+html[data-tema="escuro"] .cartao-contato__icone {
+  background-color: rgba(96, 165, 250, 0.12);
+}
+
+html[data-tema="escuro"] .cartao-contato__icone img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html[data-tema="escuro"] .formulario-contato__input,
+html[data-tema="escuro"] .formulario-contato__textarea {
+  background-color: var(--cor-fundo-secundario);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+}
+
+html[data-tema="escuro"] .formulario-contato__input::placeholder,
+html[data-tema="escuro"] .formulario-contato__textarea::placeholder {
+  color: var(--cor-texto-terciario);
+}
+
+html[data-tema="escuro"] .formulario-contato__input:focus,
+html[data-tema="escuro"] .formulario-contato__textarea:focus {
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+
+/* Seleção de texto */
+html[data-tema="escuro"] ::selection {
+  background-color: var(--cor-primaria);
+  color: #0b1120;
+}
