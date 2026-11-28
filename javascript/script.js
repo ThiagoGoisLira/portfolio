@@ -32,6 +32,30 @@ const dadosProjetos = {
     tecnologias: ["C#", "PHP", "Python", "SQL", "Vanilla HTML"],
     linkDemo: "https://github.com/ThiagoGoisLira?tab=repositories",
     linkGithub: "https://github.com/ThiagoGoisLira?tab=repositories"
+  },
+  5: {
+    titulo: "Landing page simples",
+    descricao: "Projeto de landing page simples, desenvolvido com foco em design responsivo e experiência do usuário. Ideal para apresentar produtos ou serviços de forma clara e objetiva, com seções bem definidas e chamadas para ação estratégicas.",
+    imagem: "./assets/img/Screen05.png",
+    tecnologias: ["Vanilla HTML", "CSS"],
+    linkDemo: "https://thiagogoislira.github.io/Landing_Page_Com_Html_e_Css",
+    linkGithub: "https://github.com/ThiagoGoisLira/Landing_Page_Com_Html_e_Css"
+  },
+  6: {
+    titulo: "Casa Dashboard - ESP32 e Home Assistant",
+    descricao: "Painel físico para controle de dispositivos residenciais Sonoff usando ESP32-WROOM-32, botões pushbuttom e LCD 1602 I²C. O painel conversa com o Home Assistant pela rede local; o Home Assistant gerencia os dispositivos compatíveis por meio da integração instalada...",
+    imagem: "./assets/img/Screen06.png",
+    tecnologias: ["C++", "Eletrônica", "Home Assistant", "ESP32"],
+    linkDemo: "https://github.com/ThiagoGoisLira/Dashboard_esp32_LCD_home_assistant",
+    linkGithub: "https://github.com/ThiagoGoisLira/Dashboard_esp32_LCD_home_assistant"
+  },
+  7: {
+    titulo: "Carro Robô Wi-Fi (ESP32 + L298N)",
+    descricao: "Este projeto implementa o controle de um carro robô através de uma interface web minimalista, utilizando um ESP32 operando como Access Point (AP) e uma ponte H L298N para o acionamento dos motores DC....",
+    imagem: "./assets/img/Screen07.png",
+    tecnologias: ["C++", "Eletrônica", "ESP32","L298N"],
+    linkDemo: "https://github.com/ThiagoGoisLira/Robo_Esp32_PonteH_L298L_Ide_Arduino",
+    linkGithub: "https://github.com/ThiagoGoisLira/Robo_Esp32_PonteH_L298L_Ide_Arduino"
   }
 };
 
