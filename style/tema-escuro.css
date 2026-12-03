@@ -62,8 +62,11 @@ html[data-tema="escuro"] .perfil__fundo-grid {
 /* Botões com fundo azul usam texto escuro no tema escuro */
 html[data-tema="escuro"] .perfil__botao--primario,
 html[data-tema="escuro"] .modal-projeto__botao--primario,
-html[data-tema="escuro"] .formulario-contato__botao {
+html[data-tema="escuro"] .formulario-contato__botao{
   color: #0b1120;
+}
+html[data-tema="escuro"] .cabecalho__link:hover{
+  color: #40bbec;
 }
 
 html[data-tema="escuro"] .perfil__botao--primario:hover,

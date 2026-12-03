@@ -24,8 +24,47 @@
 </head>
 
 <body>
+    <!--  Cabeçalho  -->
+  <header class="cabecalho" id="inicio">
+    <div class="container cabecalho__conteudo">
+
+      <nav class="cabecalho__navegacao" id="navegacao-principal" aria-label="Navegação principal">
+        <a class="cabecalho__link" href="#sobre">Início</a>
+        <a class="cabecalho__link" href="#tecnologias">Tecnologias</a>
+        <a class="cabecalho__link" href="#projetos">Projetos</a>
+        <a class="cabecalho__link" href="#contato">Contato</a>
+
+        
+        <button type="button" class="perfil__rede-link perfil__botao-tema" id="botao-tema"
+          aria-label="Ativar tema escuro" aria-pressed="false" title="Ativar tema escuro">
+          <svg class="perfil__botao-tema-icone perfil__botao-tema-icone--lua" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="perfil__botao-tema-icone perfil__botao-tema-icone--sol" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+
+      </nav>
+
+      <div class="cabecalho__sociais" aria-label="Redes sociais">
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </div>
+    </div>
+  </header>
   <!--  Perfil  -->
-  <section class="perfil" id="inicio">
+  <section class="perfil" id="sobre">
     <div class="perfil__fundo">
       <div class="perfil__fundo-gradiente perfil__fundo-gradiente--esquerda"></div>
       <div class="perfil__fundo-gradiente perfil__fundo-gradiente--direita"></div>
@@ -42,7 +81,7 @@
         Olá, eu sou <span class="perfil__titulo--destaque">Thiago Gois</span>
       </h1>
 
-      <p class="perfil__subtitulo">Desenvolvedor Jr. Full Stack</p>
+      <p class="perfil__subtitulo">Desenvolvedor Web Full Stack</p>
 
       <p class="perfil__descricao">
         Transformo ideias em experiências digitais incríveis.
@@ -61,31 +100,6 @@
           <img src="https://img.icons8.com/?size=100&id=26034&format=png&color=000000" alt="icone projetos" width="24"
             height="24">
         </a>
-      </div>
-
-      <div class="perfil__redes">
-        <a href="https://github.com/ThiagoGoisLira" target="_blank" rel="noopener" class="perfil__rede-link"
-          aria-label="GitHub">
-          <img src="https://img.icons8.com/?size=100&id=12599&format=png&color=000000" alt="Ícone do GitHub" width="24"
-            height="24">
-        </a>
-        <a href="https://www.linkedin.com/in/thiagogoislira/" target="_blank" rel="noopener" class="perfil__rede-link"
-          aria-label="LinkedIn">
-          <img src="https://img.icons8.com/?size=100&id=8808&format=png&color=000000" alt="Ícone do linkedin" width="24"
-            height="24">
-        </a>
-        <button type="button" class="perfil__rede-link perfil__botao-tema" id="botao-tema"
-          aria-label="Ativar tema escuro" aria-pressed="false" title="Ativar tema escuro">
-          <svg class="perfil__botao-tema-icone perfil__botao-tema-icone--lua" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg class="perfil__botao-tema-icone perfil__botao-tema-icone--sol" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-          </svg>
-        </button>
       </div>
     </div>
   </section>
@@ -247,6 +261,16 @@
           Hobbies e Interesses
         </h3>
         <div class="secao-tecnologias__grid">
+          <!-- Docker -->
+          <article class="cartao-tecnologia" data-categoria="hobby">
+            <div class="cartao-tecnologia__icone-container">
+              <img src="https://img.icons8.com/ios-filled/100/docker.png" alt="Ícone do Docker"
+                class="cartao-tecnologia__icone">
+            </div>
+            <h4 class="cartao-tecnologia__nome">Docker</h4>
+            <span
+              class="cartao-tecnologia__categoria-badge cartao-tecnologia__categoria-badge--hobby">Conteinerização</span>
+          </article>
 
           <!-- C++ -->
           <article class="cartao-tecnologia" data-categoria="hobby">
@@ -548,6 +572,8 @@
               placeholder="Descreva seu projeto..." rows="5" required></textarea>
           </div>
 
+          
+
           <button type="submit" class="formulario-contato__botao">
             <img src="https://img.icons8.com/?size=100&id=FXVPqB6MxEu7&format=png&color=000000" alt="Ícone do Enviar"
               width="32" height="32">
@@ -562,7 +588,20 @@
   <footer class="rodape">
     <div class="rodape__container">
       <p class="rodape__texto">
-        &copy; v1.3 2026 Thiago Gois. Todos os direitos reservados.
+        <div class="perfil__redes">
+        <a href="https://github.com/ThiagoGoisLira" target="_blank" rel="noopener" class="perfil__rede-link"
+          aria-label="GitHub">
+          <img src="https://img.icons8.com/?size=100&id=12599&format=png&color=000000" alt="Ícone do GitHub" width="24"
+            height="24">
+        </a>
+        <a href="https://www.linkedin.com/in/thiagogoislira/" target="_blank" rel="noopener" class="perfil__rede-link"
+          aria-label="LinkedIn">
+          <img src="https://img.icons8.com/?size=100&id=8808&format=png&color=000000" alt="Ícone do linkedin" width="24"
+            height="24">
+        </a>
+        
+      </div>
+       <p>&copy;Thiago Gois. Todos os direitos reservados. <br>- V1.5 - 12/2026 -
       </p>
     </div>
   </footer>
