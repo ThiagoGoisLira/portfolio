@@ -9,7 +9,6 @@
   --cor-primaria: #3b82f6;
   --cor-primaria-hover: #2563eb;
   --cor-accent: #14b881;
-  --cor-accent-hover: #0d9488;
   --cor-borda: #e2e8f0;
   --cor-cartao: #ffffff;
   --cor-frontend: #0f1011;
@@ -106,14 +105,6 @@ button {
   gap: 28px;
 }
 
-.cabecalho__marca {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 220px;
-}
-
-
 .cabecalho__navegacao {
   display: flex;
   align-items: center;
@@ -133,23 +124,8 @@ button {
   transition: color var(--transicao);
 }
 
-.cabecalho__link:hover,
-.cabecalho__link--ativo {
+.cabecalho__link:hover {
   color: var(--cor-texto);
-}
-
-.cabecalho__link:hover::after,
-.cabecalho__link--ativo::after {
-  transform: scaleX(1);
-}
-
-.cabecalho__menu {
-  display: none;
-  margin-left: auto;
-  border: 0;
-  background: transparent;
-  color: var(--cor-texto);
-  font-size: 24px;
 }
 
 /* PERFIL */
@@ -284,11 +260,6 @@ button {
   font-weight: 500;
   font-size: 1rem;
   transition: all var(--transicao-media);
-}
-
-.perfil__botao-icone {
-  width: 20px;
-  height: 20px;
 }
 
 .perfil__botao--primario {
@@ -427,12 +398,6 @@ button {
   height: 40px;
   background-color: var(--cor-fundo-secundario);
   border-radius: var(--raio-md);
-}
-
-.secao-tecnologias__grupo-icone svg {
-  width: 20px;
-  height: 20px;
-  color: var(--cor-texto-secundario);
 }
 
 .secao-tecnologias__grid {
@@ -737,11 +702,6 @@ button {
   transition: all var(--transicao-rapida);
 }
 
-.modal-projeto__fechar svg {
-  width: 20px;
-  height: 20px;
-}
-
 .modal-projeto__fechar:hover {
   background-color: var(--cor-texto);
   color: white;
@@ -806,11 +766,6 @@ button {
   border-radius: var(--raio-lg);
   font-weight: 500;
   transition: all var(--transicao-media);
-}
-
-.modal-projeto__botao svg {
-  width: 18px;
-  height: 18px;
 }
 
 .modal-projeto__botao--primario {
@@ -917,12 +872,6 @@ button {
   background-color: rgba(59, 130, 246, 0.1);
   border-radius: var(--raio-lg);
   flex-shrink: 0;
-}
-
-.cartao-contato__icone svg {
-  width: 24px;
-  height: 24px;
-  color: var(--cor-primaria);
 }
 
 .cartao-contato__titulo {
