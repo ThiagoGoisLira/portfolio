@@ -130,26 +130,6 @@ button {
   padding-bottom: 15px;
 }
 
-.cabecalho__sociais {
-  display: flex;
-  align-items: center;
-  gap: var(--espacamento-md);
-}
-
-.cabecalho__sociais a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #ddd;
-  font-size: 1.25rem;
-  transition: color var(--transicao-rapida), transform var(--transicao-rapida);
-}
-
-.cabecalho__sociais a:hover {
-  color: #fff;
-  transform: translateY(-2px);
-}
-
 /* PERFIL */
 .perfil {
   position: relative;
