@@ -188,6 +188,13 @@ button {
   padding: var(--espacamento-xl);
 }
 
+.perfil__foto{
+  display: block;
+  margin: 0 auto;
+  border-radius: 4ch;
+  margin-bottom: var(--espacamento-lg);
+}
+
 .perfil__fundo {
   position: absolute;
   inset: 0;
