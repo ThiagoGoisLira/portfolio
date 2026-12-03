@@ -66,6 +66,8 @@ html[data-tema="escuro"] .formulario-contato__botao{
 }
 html[data-tema="escuro"] .cabecalho__link:hover{
   color: #40bbec;
+  border-bottom: 5px solid var(--cor-primaria);
+  padding-bottom: 15px;
 }
 
 html[data-tema="escuro"] .perfil__botao--primario:hover,
