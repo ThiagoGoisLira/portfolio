@@ -71,6 +71,9 @@ const elementosDOM = {
   modalLinkGithub: document.getElementById("modal-link-github"),
   formularioContato: document.getElementById("formulario-contato"),
   botaoTema: document.getElementById("botao-tema"),
+  cabecalho: document.querySelector(".cabecalho"),
+  botaoMenu: document.getElementById("botao-menu"),
+  navegacaoPrincipal: document.getElementById("menu-principal"),
   cartoesProjeto: document.querySelectorAll(".cartao-projeto"),
   botaoFecharModal: document.querySelector(".modal-projeto__fechar"),
   overlayModal: document.querySelector(".modal-projeto__overlay")
@@ -158,8 +161,63 @@ function inicializarTema() {
   elementosDOM.botaoTema.addEventListener("click", alternarTema);
 }
 
-/*   FUNÇÕES DO FORMULÁRIO
-  */
+/*   MENU MOBILE
+   */
+function definirMenuAberto(aberto) {
+  if (!elementosDOM.cabecalho || !elementosDOM.botaoMenu) return;
+
+  elementosDOM.cabecalho.classList.toggle("cabecalho--menu-aberto", aberto);
+  elementosDOM.botaoMenu.setAttribute("aria-expanded", String(aberto));
+  elementosDOM.botaoMenu.setAttribute(
+    "aria-label",
+    aberto ? "Fechar menu de navegação" : "Abrir menu de navegação"
+  );
+}
+
+function inicializarMenuMobile() {
+  if (!elementosDOM.cabecalho || !elementosDOM.botaoMenu || !elementosDOM.navegacaoPrincipal) return;
+
+  elementosDOM.botaoMenu.addEventListener("click", () => {
+    const menuAberto = elementosDOM.botaoMenu.getAttribute("aria-expanded") === "true";
+    definirMenuAberto(!menuAberto);
+  });
+
+  // Fecha o menu após escolher uma seção
+  elementosDOM.navegacaoPrincipal.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => definirMenuAberto(false));
+  });
+
+  // Fecha ao clicar fora do cabeçalho
+  document.addEventListener("click", (evento) => {
+    if (
+      elementosDOM.cabecalho.classList.contains("cabecalho--menu-aberto") &&
+      !elementosDOM.cabecalho.contains(evento.target)
+    ) {
+      definirMenuAberto(false);
+    }
+  });
+
+  // Fecha com a tecla ESC
+  document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape" && elementosDOM.cabecalho.classList.contains("cabecalho--menu-aberto")) {
+      definirMenuAberto(false);
+      elementosDOM.botaoMenu.focus();
+    }
+  });
+
+  // Fecha o menu ao voltar para o layout desktop
+  const consultaDesktop = window.matchMedia("(min-width: 769px)");
+  const aoMudarTela = (evento) => {
+    if (evento.matches) definirMenuAberto(false);
+  };
+
+  if (typeof consultaDesktop.addEventListener === "function") {
+    consultaDesktop.addEventListener("change", aoMudarTela);
+  } else {
+    consultaDesktop.addListener(aoMudarTela);
+  }
+}
+
 /* FUNÇÕES DO FORMULÁRIO */
 function tratarEnvioFormulario(evento) {
   // Evita o recarregamento da página
@@ -275,6 +333,9 @@ function inicializar() {
   
   // Alternância entre tema claro e escuro
   inicializarTema();
+
+  // Menu de navegação em dispositivos móveis
+  inicializarMenuMobile();
 
   // Scroll suave
   configurarScrollSuave();

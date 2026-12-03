@@ -99,6 +99,10 @@ button {
 }
 
 .cabecalho__conteudo {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--espacamento-lg);
   min-height: 70px;
   display: flex;
   align-items: center;
@@ -111,6 +115,7 @@ button {
   justify-content: center;
   gap: 15px;
   flex: 1;
+  min-width: 0;
 }
 
 .cabecalho__link {
@@ -121,6 +126,7 @@ button {
   font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
+  white-space: nowrap;
   transition: color var(--transicao-rapida);
 }
 
@@ -128,6 +134,47 @@ button {
   color: var(--cor-texto);
   border-bottom: 5px solid var(--cor-texto);
   padding-bottom: 15px;
+}
+
+.cabecalho__acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-sm);
+  flex-shrink: 0;
+}
+
+.perfil__rede-link.cabecalho__menu-botao {
+  display: none;
+  flex-shrink: 0;
+}
+
+.cabecalho--menu-aberto .cabecalho__menu-botao {
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: #fff;
+}
+
+.cabecalho__menu-icone {
+  width: 22px;
+  height: 22px;
+}
+
+.cabecalho__menu-linha {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transition: transform var(--transicao-media), opacity var(--transicao-rapida);
+}
+
+.cabecalho--menu-aberto .cabecalho__menu-linha--topo {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.cabecalho--menu-aberto .cabecalho__menu-linha--meio {
+  opacity: 0;
+}
+
+.cabecalho--menu-aberto .cabecalho__menu-linha--base {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 /* PERFIL */
@@ -846,13 +893,13 @@ button {
 
 .secao-contato__grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--espacamento-2xl);
 }
 
 @media (min-width: 768px) {
   .secao-contato__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -891,6 +938,10 @@ button {
   flex-shrink: 0;
 }
 
+.cartao-contato__conteudo {
+  min-width: 0;
+}
+
 .cartao-contato__titulo {
   font-size: 0.875rem;
   font-weight: 500;
@@ -902,6 +953,7 @@ button {
   font-size: 1rem;
   font-weight: 600;
   color: var(--cor-texto);
+  overflow-wrap: anywhere;
 }
 
 /* FORMULÁRIO CONTATO
@@ -927,6 +979,7 @@ button {
 .formulario-contato__input,
 .formulario-contato__textarea {
   width: 100%;
+  min-width: 0;
   padding: var(--espacamento-md);
   background-color: var(--cor-cartao);
   border: 1px solid var(--cor-borda);
@@ -1001,6 +1054,70 @@ button {
 
 /* RESPONSIVO
     */
+@media (max-width: 768px) {
+  .cabecalho__conteudo {
+    justify-content: space-between;
+    gap: var(--espacamento-sm);
+    padding: 0 var(--espacamento-md);
+  }
+
+  .perfil__rede-link.cabecalho__menu-botao {
+    display: flex;
+  }
+
+  .cabecalho__navegacao {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex: initial;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: var(--espacamento-sm) var(--espacamento-md) var(--espacamento-md);
+    background-color: #034174;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: var(--sombra-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity var(--transicao-rapida), transform var(--transicao-rapida),
+      visibility var(--transicao-rapida);
+  }
+
+  .cabecalho--menu-aberto .cabecalho__navegacao {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .cabecalho__link {
+    padding: 0.875rem var(--espacamento-sm);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 0.9375rem;
+  }
+
+  .cabecalho__link:last-child {
+    border-bottom: 0;
+  }
+
+  .cabecalho__link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -3px;
+  }
+
+  .cabecalho__link:hover {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.875rem;
+  }
+}
+
 @media (max-width: 640px) {
   .perfil__acoes {
     flex-direction: column;
@@ -1017,6 +1134,6 @@ button {
   }
 
   .secao-tecnologias__grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

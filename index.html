@@ -28,13 +28,24 @@
   <header class="cabecalho">
     <div class="cabecalho__conteudo">
 
-      <nav class="cabecalho__navegacao" aria-label="Navegação principal">
+      <button type="button" class="perfil__rede-link cabecalho__menu-botao" id="botao-menu"
+        aria-label="Abrir menu de navegação" aria-controls="menu-principal" aria-expanded="false">
+        <svg class="cabecalho__menu-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" aria-hidden="true">
+          <path class="cabecalho__menu-linha cabecalho__menu-linha--topo" d="M4 6h16"></path>
+          <path class="cabecalho__menu-linha cabecalho__menu-linha--meio" d="M4 12h16"></path>
+          <path class="cabecalho__menu-linha cabecalho__menu-linha--base" d="M4 18h16"></path>
+        </svg>
+      </button>
+
+      <nav class="cabecalho__navegacao" id="menu-principal" aria-label="Navegação principal">
         <a class="cabecalho__link" href="#sobre">Início</a>
         <a class="cabecalho__link" href="#tecnologias">Tecnologias</a>
         <a class="cabecalho__link" href="#projetos">Projetos</a>
         <a class="cabecalho__link" href="#contato">Contato</a>
-
       </nav>
+
+      <div class="cabecalho__acoes">
         <a href="https://github.com/ThiagoGoisLira" target="_blank" rel="noopener" class="perfil__rede-link"
           aria-label="GitHub">
           <img src="https://img.icons8.com/?size=100&id=12599&format=png&color=000000" alt="Ícone do GitHub" width="24"
@@ -46,7 +57,7 @@
             height="24">
         </a>
 
-        <button type="button" class="perfil__rede-link perfil__botao-tema " id="botao-tema"
+        <button type="button" class="perfil__rede-link perfil__botao-tema" id="botao-tema"
           aria-label="Ativar tema escuro" aria-pressed="false" title="Ativar tema escuro">
           <svg class="perfil__botao-tema-icone perfil__botao-tema-icone--lua" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -60,6 +71,7 @@
             </path>
           </svg>
         </button>
+      </div>
     </div>
   </header>
   <!--  Perfil  -->
@@ -522,7 +534,7 @@
               <img src="https://img.icons8.com/?size=100&id=3AYCSzCO85Qw&format=png&color=000000" alt="Ícone do Email"
                 width="32" height="32">
             </div>
-            <div>
+            <div class="cartao-contato__conteudo">
               <h3 class="cartao-contato__titulo">E-mail</h3>
               <p class="cartao-contato__texto">thiago.gois.lira@gmail.com</p>
             </div>
@@ -533,7 +545,7 @@
               <img src="https://img.icons8.com/?size=100&id=XMgwYKHrTZ4k&format=png&color=228BE6" alt="Ícone do fone"
                 width="32" height="32">
             </div>
-            <div>
+            <div class="cartao-contato__conteudo">
               <h3 class="cartao-contato__titulo">Telefone</h3>
               <p class="cartao-contato__texto">+55 (87) 99657-3563</p>
             </div>
@@ -544,7 +556,7 @@
               <img src="https://img.icons8.com/?size=100&id=36192&format=png&color=228BE6" alt="Ícone do local"
                 width="32" height="32">
             </div>
-            <div>
+            <div class="cartao-contato__conteudo">
               <h3 class="cartao-contato__titulo">Localização</h3>
               <p class="cartao-contato__texto">Af. da ingazeira, Brasil</p>
             </div>
@@ -599,7 +611,7 @@
               width="24" height="24">
           </a>
         </div>
-        <p>&copy;Thiago Gois. Todos os direitos reservados. <br>- V1.5 - 12/2026 -</p>
+        <p>&copy;Thiago Gois. Todos os direitos reservados. <br>- V1.8 - 12/2026 -</p>
       </div>
     </div>
   </footer>

@@ -201,6 +201,20 @@ html[data-tema="escuro"] .formulario-contato__textarea:focus {
   box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
 }
 
+/* Menu mobile */
+html[data-tema="escuro"] .cabecalho--menu-aberto .cabecalho__menu-botao {
+  color: #0b1120;
+}
+
+@media (max-width: 768px) {
+  html[data-tema="escuro"] .cabecalho__navegacao .cabecalho__link:hover {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.875rem;
+  }
+}
+
 /* Seleção de texto */
 html[data-tema="escuro"] ::selection {
   background-color: var(--cor-primaria);
